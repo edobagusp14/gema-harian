@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gema Harian - Berita Teknologi, Horor & Portal Produk Terpercaya</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Gema Harian: Portal berita mobile terpercaya menyajikan informasi teknologi terbaru, kisah horor misteri, tutorial praktis, dan katalog produk pilihan. Update setiap hari!" />
+    <meta name="keywords"
+        content="berita teknologi, kisah horor, tutorial android, review produk, gema harian, berita indonesia" />
+    <meta name="author" content="Admin Gema Harian" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#137fec" />
+    <link rel="canonical" href="https://gemaharian.id/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gemaharian.id/" />
+    <meta property="og:title" content="Gema Harian - Berita Teknologi, Horor & Produk" />
+    <meta property="og:description"
+        content="Baca berita teknologi, kisah horor, dan tutorial terbaru langsung dari HP Anda. Cepat, ringan, dan terpercaya." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504711432869-efd597cdd0bf?w=1200" />
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Gema Harian",
+      "description": "Portal berita teknologi, horor, dan produk terbaru.",
+      "url": "https://gemaharian.id/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Gema Harian",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=200"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://gemaharian.id/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#192633",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: { "display": ["Newsreader", "serif"], "sans": ["Noto Sans", "sans-serif"] }
+                },
+            },
+        }
+    </script>
+    <link rel="icon" type="image/png" href="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=32" />
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            min-height: 100dvh;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .nav-link.active {
+            color: #137fec;
+        }
+
+        .nav-link.active span {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .chatbot-bubble {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased pb-24 selection:bg-primary transition-colors duration-300">
+
+    <!-- 1. BERANDA (Feed) -->
+    <div id="view-feed" class="view active">
+        <header
+            class="sticky top-0 z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 p-3">
+            <div class="flex items-center justify-between px-1">
+                <button onclick="requestAdminAccess()"
+                    class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800"><span
+                        class="material-symbols-outlined text-[24px]">lock</span></button>
+                <h1
+                    class="text-2xl font-black bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent tracking-tighter text-center flex-1 italic">
+                    Gema Harian</h1>
+                <div class="w-10"></div>
+            </div>
+        </header>
+        <nav
+            class="w-full border-b border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark pt-2 pb-3 sticky top-[53px] z-40">
+            <div class="flex gap-3 px-4 overflow-x-auto no-scrollbar items-center" id="category-bar"></div>
+        </nav>
+        <main class="flex flex-col gap-6 pt-6" id="feed-container"></main>
+    </div>
+
+    <!-- 2. KATEGORI -->
+    <div id="view-categories" class="view min-h-screen p-4">
+        <h2 class="text-2xl font-bold mb-6 pt-4 px-2">Eksplor Kategori</h2>
+        <div class="grid grid-cols-2 gap-4" id="category-grid"></div>
+    </div>
+
+    <!-- 3. SIMPAN -->
+    <div id="view-saved" class="view min-h-screen p-4">
+        <h2 class="text-2xl font-bold mb-6 pt-4 px-2">Tersimpan</h2>
+        <div id="saved-container" class="flex flex-col gap-6"></div>
+    </div>
+
+    <!-- 4. TENTANG -->
+    <div id="view-about" class="view min-h-screen p-6">
+        <div class="max-w-md mx-auto py-8 text-center">
+            <div
+                class="w-24 h-24 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-primary/10 shadow-inner">
+                <span class="material-symbols-outlined text-primary text-[48px]">rss_feed</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Gema Harian</h2>
+            <p class="text-slate-500 font-sans text-sm mb-8 leading-relaxed">Gema informasi mobile untuk teknologi,
+                kuliner, produk, tutorial, dan misteri horor Indonesia.</p>
+            <div
+                class="bg-white dark:bg-surface-dark p-6 rounded-3xl border border-slate-100 dark:border-slate-800 text-left mb-6 shadow-sm">
+                <h3 class="font-bold mb-3 font-sans text-[10px] uppercase text-slate-400 tracking-widest">Informasi
+                    Kontak</h3>
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="p-2.5 bg-slate-50 dark:bg-background-dark rounded-xl"><span
+                            class="material-symbols-outlined text-primary">mail</span></div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-sans uppercase">Email</p>
+                        <p class="text-sm font-bold">halo@gemaharian.id</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="p-2.5 bg-slate-50 dark:bg-background-dark rounded-xl"><span
+                            class="material-symbols-outlined text-green-500">chat</span></div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-sans uppercase">WhatsApp</p>
+                        <p class="text-sm font-bold">0812-2543-5445</p>
+                    </div>
+                </div>
+            </div>
+            <button
+                class="bg-primary text-white w-full py-4 rounded-2xl font-bold font-sans text-sm shadow-xl shadow-primary/20 active:scale-95 transition-transform">Ikuti
+                Kami</button>
+        </div>
+    </div>
+
+    <!-- CHATBOT FLOATING -->
+    <div id="chatbot-container"
+        class="fixed bottom-24 right-5 z-[100] flex flex-col items-end gap-3 pointer-events-none">
+        <div id="chat-popup"
+            class="hidden pointer-events-auto bg-white dark:bg-surface-dark w-72 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 overflow-hidden transform scale-90 origin-bottom-right transition-all duration-300 opacity-0">
+            <div class="bg-primary p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="font-bold text-sm">Admin Gema Harian</span>
+                </div>
+                <button onclick="toggleChat()"
+                    class="material-symbols-outlined text-white/80 hover:text-white">close</button>
+            </div>
+            <div class="p-4 bg-slate-50 dark:bg-background-dark min-h-[120px] flex flex-col gap-2">
+                <div
+                    class="bg-white dark:bg-surface-dark p-3 rounded-2xl rounded-tl-none shadow-sm text-xs max-w-[95%] font-sans leading-relaxed">
+                    Halo kak! 👋 Ingin tanya berita, order produk, atau mengajak kerja sama? Langsung tulis di bawah ya!
+                </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-surface-dark border-t dark:border-slate-800">
+                <textarea id="chat-input" placeholder="Contoh: Halo admin, saya ingin order..."
+                    class="w-full border-0 bg-transparent text-sm font-sans focus:ring-0 resize-none p-0 max-h-20"
+                    rows="2"></textarea>
+                <div class="flex justify-end mt-2">
+                    <button onclick="sendToWA()"
+                        class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold font-sans flex items-center gap-2 shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-sm">send</span> Kirim ke WA
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()"
+            class="pointer-events-auto chatbot-bubble w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all">
+            <span class="material-symbols-outlined text-[32px]">smart_toy</span>
+        </button>
+    </div>
+
+    <!-- DETAIL VIEW -->
+    <div id="view-detail" class="view min-h-screen bg-white dark:bg-background-dark">
+        <header
+            class="sticky top-0 z-50 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 p-3 flex items-center justify-between">
+            <button onclick="goBack()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"><span
+                    class="material-symbols-outlined">arrow_back</span></button>
+            <div class="flex gap-1">
+                <button id="share-btn" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"><span
+                        class="material-symbols-outlined">share</span></button>
+                <button id="bookmark-btn" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"><span
+                        class="material-symbols-outlined" id="bookmark-icon">bookmark</span></button>
+            </div>
+        </header>
+        <main id="detail-content"></main>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="view-admin" class="view min-h-screen bg-slate-50 dark:bg-background-dark p-4 pb-32">
+        <header class="flex items-center justify-between mb-8 px-2">
+            <h2 class="text-2xl font-bold tracking-tight">Admin System</h2><button onclick="showView('view-feed')"
+                class="text-primary font-bold text-sm">Selesai</button>
+        </header>
+        <div class="max-w-xl mx-auto space-y-8">
+            <section
+                class="bg-white dark:bg-surface-dark p-6 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-sm">
+                <h3 class="font-bold mb-5 flex items-center gap-2 px-1"><span
+                        class="material-symbols-outlined text-primary text-sm">add_circle</span> Tambah Konten</h3>
+                <form id="admin-form" class="space-y-4">
+                    <input type="text" id="title" placeholder="Judul Artikel" required
+                        class="w-full rounded-2xl border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-background-dark text-sm font-sans px-5" />
+                    <textarea id="desc" placeholder="Ringkasan (Tampil di Feed)" required
+                        class="w-full rounded-2xl border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-background-dark text-sm font-sans px-5"
+                        rows="2"></textarea>
+                    <textarea id="full_content" placeholder="Isi Artikel Lengkap..." required
+                        class="w-full h-40 rounded-2xl border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-background-dark text-sm font-sans px-5 py-4"
+                        rows="5"></textarea>
+                    <div class="grid grid-cols-2 gap-4">
+                        <select id="category"
+                            class="rounded-2xl border-slate-100 bg-slate-50 dark:bg-background-dark text-sm font-sans px-4">
+                            <option value="teknologi">Teknologi</option>
+                            <option value="tutorial">Tutorial</option>
+                            <option value="food">Makanan</option>
+                            <option value="produk">Produk</option>
+                            <option value="horor">Horor</option>
+                        </select>
+                        <select id="type"
+                            class="rounded-2xl border-slate-100 bg-slate-50 dark:bg-background-dark text-sm font-sans px-4">
+                            <option value="hero">Featured</option>
+                            <option value="list">List</option>
+                        </select>
+                    </div>
+                    <input type="url" id="image" placeholder="URL Gambar Unsplash" required
+                        class="w-full rounded-2xl border-slate-100 bg-slate-50 dark:bg-background-dark text-sm font-sans px-5" />
+                    <div class="flex gap-2">
+                        <button type="submit" id="admin-submit-btn"
+                            class="flex-1 bg-primary text-white font-bold py-4 rounded-2xl shadow-lg shadow-primary/20">Publikasikan
+                            Konten</button>
+                        <button type="button" id="admin-cancel-btn" onclick="cancelEdit()"
+                            class="hidden bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold px-6 rounded-2xl">Batal</button>
+                    </div>
+                </form>
+            </section>
+            <section id="admin-content-list"
+                class="bg-white dark:bg-surface-dark p-6 rounded-[2.5rem] border border-slate-100 dark:border-slate-800 shadow-sm divide-y dark:divide-slate-800">
+            </section>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVBAR -->
+    <nav id="bottom-nav"
+        class="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-background-dark/95 backdrop-blur-lg pb-8 pt-2">
+        <div class="flex items-center justify-around px-2">
+            <button onclick="switchTab('view-feed')" class="nav-link flex flex-col items-center gap-1 p-2 active"
+                id="nav-feed"><span class="material-symbols-outlined">home</span><span
+                    class="text-[10px] font-bold font-sans">Beranda</span></button>
+            <button onclick="switchTab('view-categories')"
+                class="nav-link flex flex-col items-center gap-1 p-2 text-slate-400" id="nav-categories"><span
+                    class="material-symbols-outlined">grid_view</span><span
+                    class="text-[10px] font-sans">Kategori</span></button>
+            <button onclick="switchTab('view-saved')"
+                class="nav-link flex flex-col items-center gap-1 p-2 text-slate-400" id="nav-saved"><span
+                    class="material-symbols-outlined">bookmarks</span><span
+                    class="text-[10px] font-sans">Simpan</span></button>
+            <button onclick="switchTab('view-about')"
+                class="nav-link flex flex-col items-center gap-1 p-2 text-slate-400" id="nav-about"><span
+                    class="material-symbols-outlined">info</span><span
+                    class="text-[10px] font-sans">Tentang</span></button>
+        </div>
+    </nav>
+
+    <script shadow-id="app-logic">
+        const DB_KEY = 'gema_harian_v5';
+        const BOOKMARK_KEY = 'gema_harian_bookmarks_v5';
+        const ADMIN_PASS = '12345';
+        const ADMIN_WA = '6281225435445';
+        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQUZmMlIM_vQ01BKdLMZHlvweKvPB9uZFnhdxBS1iwGAznuyQWctsBDFkp1FT3pK2K6dLFgsKeDfyB9/pub?gid=0&single=true&output=csv'; // Paste link CSV Google Sheets di sini kak
+
+        const initial_data = [
+            { id: 1, title: 'Menyingkap Misteri Desa Penari', desc: 'Penelusuran mendalam tim kami tentang urban legend yang sempat viral.', full_content: 'Isi lengkap artikel horor...', category: 'horor', type: 'hero', img: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=2070' }
+        ];
+
+        let state = initial_data;
+        let bookmarks = JSON.parse(localStorage.getItem(BOOKMARK_KEY)) || [];
+        let curCat = 'all';
+        let prevView = 'view-feed';
+
+        async function initApp() {
+            console.log('Memulai sinkronisasi Gema Harian...');
+            if (SHEET_URL) {
+                try {
+                    // Gunakan CORS Proxy jika dijalankan secara lokal (file://) atau origin null
+                    const finalUrl = window.location.protocol === 'file:'
+                        ? `https://api.allorigins.win/raw?url=${encodeURIComponent(SHEET_URL)}`
+                        : SHEET_URL;
+
+                    const res = await fetch(finalUrl);
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    const csvText = await res.text();
+
+                    console.log('Data CSV diterima, panjang:', csvText.length);
+                    const parsedData = parseCSV(csvText);
+
+                    if (parsedData && parsedData.length > 0) {
+                        state = parsedData;
+                        console.log('Berhasil parse', state.length, 'artikel');
+                    } else {
+                        console.warn('Data CSV kosong setelah diparse.');
+                        state = JSON.parse(localStorage.getItem(DB_KEY)) || initial_data;
+                    }
+                } catch (e) {
+                    console.error('Gagal ambil data Sheets:', e);
+                    state = JSON.parse(localStorage.getItem(DB_KEY)) || initial_data;
+                }
+            } else {
+                state = JSON.parse(localStorage.getItem(DB_KEY)) || initial_data;
+            }
+            renderFeed();
+        }
+
+        function parseCSV(csv) {
+            // Hilangkan BOM jika ada dan split berdasarkan line break (LF atau CRLF)
+            const lines = csv.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+            if (lines.length < 2) return initial_data;
+
+            // Bersihkan header dari tanda kutip, spasi, dan karakter aneh
+            const header = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase().replace(/[^a-z0-9_]/g, ''));
+
+            // Perbaikan otomatis jika user typo 'id' jadi 'd'
+            const idIndex = header.indexOf('id') !== -1 ? header.indexOf('id') : header.indexOf('d');
+            if (idIndex !== -1 && header[idIndex] === 'd') header[idIndex] = 'id';
+
+            return lines.slice(1).map(line => {
+                // Regex untuk split koma tapi mengabaikan koma di dalam tanda kutip
+                const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                const obj = {};
+                header.forEach((h, i) => {
+                    let val = values[i] ? values[i].replace(/^"|"$/g, '').trim() : '';
+                    obj[h] = val;
+                });
+                // Pastikan ID adalah angka
+                if (obj.id) obj.id = parseInt(obj.id);
+                return obj;
+            });
+        }
+
+        const DEFAULT_TITLE = 'Gema Harian - Berita Teknologi, Horor & Portal Produk Terpercaya';
+
+        function showView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const nav = document.getElementById('bottom-nav');
+            const chatbot = document.getElementById('chatbot-container');
+            nav.style.display = (id === 'view-admin' || id === 'view-detail') ? 'none' : 'block';
+            chatbot.style.display = (id === 'view-admin' || id === 'view-detail') ? 'none' : 'flex';
+
+            // Reset Title jika bukan di halaman detail
+            if (id !== 'view-detail') document.title = DEFAULT_TITLE;
+        }
+
+        function switchTab(id) {
+            showView(id);
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.remove('active', 'text-primary');
+                l.classList.add('text-slate-400');
+            });
+            const active = document.getElementById('nav-' + id.split('-')[1]);
+            active.classList.add('active', 'text-primary'); active.classList.remove('text-slate-400');
+            if (id === 'view-feed') renderFeed();
+            else if (id === 'view-categories') renderCategories();
+            else if (id === 'view-saved') renderSaved();
+        }
+
+        function toggleChat() {
+            const popup = document.getElementById('chat-popup');
+            const isHidden = popup.classList.contains('hidden');
+            if (isHidden) {
+                popup.classList.remove('hidden');
+                setTimeout(() => popup.classList.remove('scale-90', 'opacity-0'), 10);
+            } else {
+                popup.classList.add('scale-90', 'opacity-0');
+                setTimeout(() => popup.classList.add('hidden'), 300);
+            }
+        }
+
+        function sendToWA() {
+            const msg = document.getElementById('chat-input').value;
+            if (!msg) return alert('Silakan tulis pesan dulu ya kak!');
+            window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`, '_blank');
+            document.getElementById('chat-input').value = '';
+            toggleChat();
+        }
+
+        function goBack() { showView(prevView); }
+        function requestAdminAccess() { if (prompt('Admin Password:') === ADMIN_PASS) { showView('view-admin'); renderAdmin(); } }
+
+        function renderFeed() {
+            const container = document.getElementById('feed-container');
+            const nav = document.getElementById('category-bar');
+            nav.innerHTML = ['all', 'teknologi', 'tutorial', 'food', 'produk', 'horor'].map(c => `<button onclick="setCategory('${c}')" class="flex h-9 shrink-0 items-center justify-center rounded-full px-5 text-sm font-medium transition-all ${curCat === c ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">${c === 'all' ? 'Semua' : c.charAt(0).toUpperCase() + c.slice(1)}</button>`).join('');
+            const items = curCat === 'all' ? state : state.filter(i => i.category === curCat);
+            container.innerHTML = items.map(i => renderCard(i)).join('') || `<p class="p-20 text-center text-slate-400">Kosong...</p>`;
+        }
+
+        function renderCard(i) {
+            if (i.type === 'hero') return `<section onclick="openDetail(${i.id})" class="px-4"><div class="rounded-[2rem] border border-slate-100 dark:border-slate-800 bg-white dark:bg-surface-dark overflow-hidden shadow-sm active:scale-95 transition-transform"><div class="aspect-[4/3]"><img src="${i.img}" alt="${i.title}" loading="lazy" class="h-full w-full object-cover"></div><div class="p-6"><span class="text-primary text-[10px] font-bold uppercase tracking-wider">${i.category}</span><h3 class="text-2xl font-bold mt-1 leading-tight">${i.title}</h3><p class="text-slate-500 text-sm mt-2 line-clamp-2 font-sans text-justify">${i.desc}</p></div></div></section>`;
+            return `<article onclick="openDetail(${i.id})" class="flex gap-4 px-5 items-center active:bg-slate-50 dark:active:bg-slate-800 transition-colors cursor-pointer"><img src="${i.img}" alt="${i.title}" loading="lazy" class="h-20 w-20 rounded-[1.25rem] object-cover border border-slate-100 dark:border-slate-800 shadow-sm"><div class="flex-1 overflow-hidden"><span class="text-primary text-[10px] font-bold uppercase">${i.category}</span><h4 class="font-bold text-base truncate">${i.title}</h4><p class="text-slate-400 text-xs truncate font-sans text-justify">${i.desc}</p></div></article>`;
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('category-grid');
+            const cats = [
+                { id: 'teknologi', name: 'Teknologi', icon: 'devices', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500' },
+                { id: 'tutorial', name: 'Tutorial', icon: 'school', img: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500' },
+                { id: 'food', name: 'Makanan', icon: 'restaurant', img: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500' },
+                { id: 'produk', name: 'Produk', icon: 'shopping_bag', img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500' },
+                { id: 'horor', name: 'Horor', icon: 'ghost', img: 'https://images.unsplash.com/photo-1467195468637-72eb862bb14e?w=500' }
+            ];
+            grid.innerHTML = cats.map(c => `<div onclick="setCategory('${c.id}'); switchTab('view-feed')" class="relative h-32 rounded-[2rem] overflow-hidden active:scale-95 transition-transform cursor-pointer shadow-md"><img src="${c.img}" alt="${c.name}" loading="lazy" class="absolute inset-0 w-full h-full object-cover brightness-50"><div class="absolute inset-0 flex flex-col items-center justify-center"><span class="material-symbols-outlined text-white mb-2">${c.icon}</span><p class="text-white font-bold tracking-tight">${c.name}</p></div></div>`).join('');
+        }
+
+        function renderSaved() {
+            const container = document.getElementById('saved-container');
+            const items = state.filter(i => bookmarks.includes(i.id));
+            container.innerHTML = items.map(i => renderCard(i)).join('') || `<div class="p-20 text-center"><span class="material-symbols-outlined text-slate-300 text-[48px] mb-4">bookmark_border</span><p class="text-slate-400">Kosong kak.</p></div>`;
+        }
+
+        function openDetail(id) {
+            const item = state.find(i => i.id === id); if (!item) return;
+            prevView = document.querySelector('.view.active').id;
+            const isSaved = bookmarks.includes(id);
+            document.getElementById('bookmark-icon').style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
+            document.getElementById('bookmark-btn').onclick = () => toggleBookmark(id);
+            document.getElementById('share-btn').onclick = () => sharePost(item);
+            document.getElementById('detail-content').innerHTML = `<img src="${item.img}" alt="${item.title}" class="w-full aspect-video object-cover"><div class="p-6"><span class="text-primary text-[10px] font-bold uppercase tracking-widest mb-2 block">${item.category}</span><h1 class="text-3xl font-bold mb-5 leading-tight">${item.title}</h1><div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 space-y-4 font-sans text-sm leading-relaxed text-justify">${(item.full_content || item.desc).split('\n').map(p => `<p>${p}</p>`).join('')}</div></div>`;
+
+            // Set dynamic title untuk SEO
+            document.title = `${item.title} - Gema Harian`;
+
+            showView('view-detail'); window.scrollTo(0, 0);
+        }
+
+        async function sharePost(item) {
+            const shareData = {
+                title: item.title,
+                text: item.desc,
+                url: window.location.href
+            };
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    await navigator.clipboard.writeText(`${item.title}\n${window.location.href}`);
+                    alert('Link artikel berhasil disalin!');
+                }
+            } catch (err) {
+                console.log('Share error:', err);
+            }
+        }
+
+        function toggleBookmark(id) {
+            if (bookmarks.includes(id)) bookmarks = bookmarks.filter(b => b !== id);
+            else bookmarks.push(id);
+            localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarks));
+            document.getElementById('bookmark-icon').style.fontVariationSettings = bookmarks.includes(id) ? "'FILL' 1" : "'FILL' 0";
+        }
+
+        function renderAdmin() {
+            const list = document.getElementById('admin-content-list');
+            list.innerHTML = state.map(i => `
+                <div class="flex items-center gap-4 py-4 px-2">
+                    <img src="${i.img}" alt="${i.title}" loading="lazy" class="h-10 w-10 rounded-xl object-cover border border-slate-100 dark:border-slate-800">
+                    <p class="flex-1 font-bold text-sm truncate">${i.title}</p>
+                    <div class="flex gap-1">
+                        <button onclick="editContent(${i.id})" class="text-primary hover:bg-blue-50 dark:hover:bg-primary/10 p-2 rounded-full"><span class="material-symbols-outlined">edit</span></button>
+                        <button onclick="deleteContent(${i.id})" class="text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 p-2 rounded-full"><span class="material-symbols-outlined">delete</span></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let editId = null;
+
+        function editContent(id) {
+            const item = state.find(i => i.id === id);
+            if (!item) return;
+            editId = id;
+            document.getElementById('title').value = item.title;
+            document.getElementById('desc').value = item.desc;
+            document.getElementById('full_content').value = item.full_content || '';
+            document.getElementById('category').value = item.category;
+            document.getElementById('type').value = item.type;
+            document.getElementById('image').value = item.img;
+
+            document.getElementById('admin-submit-btn').innerText = 'Update Konten';
+            document.getElementById('admin-cancel-btn').classList.remove('hidden');
+            document.getElementById('view-admin').scrollTo(0, 0);
+        }
+
+        function cancelEdit() {
+            editId = null;
+            document.getElementById('admin-form').reset();
+            document.getElementById('admin-submit-btn').innerText = 'Publikasikan Konten';
+            document.getElementById('admin-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteContent(id) { if (confirm('Hapus?')) { state = state.filter(i => i.id !== id); localStorage.setItem(DB_KEY, JSON.stringify(state)); renderAdmin(); } }
+        function setCategory(cat) { curCat = cat; renderFeed(); }
+
+        document.getElementById('admin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = {
+                title: document.getElementById('title').value,
+                desc: document.getElementById('desc').value,
+                full_content: document.getElementById('full_content').value,
+                category: document.getElementById('category').value,
+                type: document.getElementById('type').value,
+                img: document.getElementById('image').value
+            };
+
+            if (editId) {
+                state = state.map(i => i.id === editId ? { ...i, ...data } : i);
+                alert('Konten diperbarui!');
+            } else {
+                state.unshift({ id: Date.now(), ...data });
+                alert('Konten terbit!');
+            }
+
+            localStorage.setItem(DB_KEY, JSON.stringify(state));
+            cancelEdit();
+            renderAdmin();
+        });
+
+        initApp();
+    </script>
+</body>
+
+</html>
